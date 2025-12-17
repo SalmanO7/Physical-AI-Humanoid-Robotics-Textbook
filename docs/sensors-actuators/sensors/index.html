@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-sensors-actuators/sensors" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.9.2">
+<title data-rh="true">Sensors in Humanoid Robotics | Physical AI &amp; Humanoid Robotics</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://SalmanO7.github.io/humanoid-robotics-book/img/docusaurus-social-card.svg"><meta data-rh="true" name="twitter:image" content="https://SalmanO7.github.io/humanoid-robotics-book/img/docusaurus-social-card.svg"><meta data-rh="true" property="og:url" content="https://SalmanO7.github.io/humanoid-robotics-book/docs/sensors-actuators/sensors"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="keywords" content="humanoid robotics, physical AI, robotics, artificial intelligence, kinematics, dynamics, control systems, sensors, actuators, ROS, Python robotics"><meta data-rh="true" name="og:title" content="Physical AI &amp; Humanoid Robotics - Complete Guide"><meta data-rh="true" name="og:description" content="Learn about humanoid robotics, AI integration, kinematics, dynamics, and practical implementation."><meta data-rh="true" name="og:type" content="website"><meta data-rh="true" name="og:url" content="https://salmano7.github.io/humanoid-robotics-book/"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Sensors in Humanoid Robotics | Physical AI &amp; Humanoid Robotics"><meta data-rh="true" name="description" content="Sensors are the eyes, ears, and skin of humanoid robots, providing critical information about both the robot&#x27;s internal state and the external environment. This chapter explores the various types of sensors used in humanoid robotics and their applications."><meta data-rh="true" property="og:description" content="Sensors are the eyes, ears, and skin of humanoid robots, providing critical information about both the robot&#x27;s internal state and the external environment. This chapter explores the various types of sensors used in humanoid robotics and their applications."><link data-rh="true" rel="icon" href="/humanoid-robotics-book/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://SalmanO7.github.io/humanoid-robotics-book/docs/sensors-actuators/sensors"><link data-rh="true" rel="alternate" href="https://SalmanO7.github.io/humanoid-robotics-book/docs/sensors-actuators/sensors" hreflang="en"><link data-rh="true" rel="alternate" href="https://SalmanO7.github.io/humanoid-robotics-book/docs/sensors-actuators/sensors" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sensors in Humanoid Robotics","item":"https://SalmanO7.github.io/humanoid-robotics-book/docs/sensors-actuators/sensors"}]}</script><script src="/js/chatbot.js" async></script><link rel="stylesheet" href="/humanoid-robotics-book/assets/css/styles.7b73fd70.css">
+<script src="/humanoid-robotics-book/assets/js/runtime~main.3ef953ef.js" defer="defer"></script>
+<script src="/humanoid-robotics-book/assets/js/main.c591cf39.js" defer="defer"></script>
+</head>
+<body class="navigation-with-keyboard">
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/humanoid-robotics-book/img/logo.svg"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/humanoid-robotics-book/docs/intro"><div class="navbar__logo"><img src="/humanoid-robotics-book/img/logo.svg" alt="Robotics Book Logo" class="themedComponent_mlkZ themedComponent--light_NVdE"><img src="/humanoid-robotics-book/img/logo.svg" alt="Robotics Book Logo" class="themedComponent_mlkZ themedComponent--dark_xIcU"></div><b class="navbar__title text--truncate">Physical AI &amp; Humanoid Robotics</b></a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/humanoid-robotics-book/docs/intro">Book</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href="https://github.com/SalmanO7/humanoid-robotics-book" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/humanoid-robotics-book/docs/intro"><span title="Introduction to Physical AI &amp; Humanoid Robotics" class="linkLabel_WmDU">Introduction to Physical AI &amp; Humanoid Robotics</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/humanoid-robotics-book/docs/next-steps"><span title="Summary and Next Steps" class="linkLabel_WmDU">Summary and Next Steps</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/humanoid-robotics-book/docs/ai-humanoid/perception"><span title="ai-humanoid" class="categoryLinkLabel_W154">ai-humanoid</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/humanoid-robotics-book/docs/code-examples/python-basics"><span title="code-examples" class="categoryLinkLabel_W154">code-examples</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/humanoid-robotics-book/docs/fundamentals/kinematics"><span title="fundamentals" class="categoryLinkLabel_W154">fundamentals</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/humanoid-robotics-book/docs/getting-started/overview"><span title="getting-started" class="categoryLinkLabel_W154">getting-started</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/humanoid-robotics-book/docs/interactive-demos/mcp-integration"><span title="interactive-demos" class="categoryLinkLabel_W154">interactive-demos</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/humanoid-robotics-book/docs/reference/glossary"><span title="reference" class="categoryLinkLabel_W154">reference</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" href="/humanoid-robotics-book/docs/sensors-actuators/sensors"><span title="sensors-actuators" class="categoryLinkLabel_W154">sensors-actuators</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/humanoid-robotics-book/docs/sensors-actuators/sensors"><span title="Sensors in Humanoid Robotics" class="linkLabel_WmDU">Sensors in Humanoid Robotics</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/humanoid-robotics-book/docs/sensors-actuators/actuators"><span title="Actuators in Humanoid Robotics" class="linkLabel_WmDU">Actuators in Humanoid Robotics</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/humanoid-robotics-book/docs/sensors-actuators/integration"><span title="Sensor-Actuator Integration" class="linkLabel_WmDU">Sensor-Actuator Integration</span></a></li></ul></li></ul></nav></div></div></aside><main class="docMainContainer_TBSr"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/humanoid-robotics-book/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_YNFT"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">sensors-actuators</span></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">Sensors in Humanoid Robotics</span></li></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>Sensors in Humanoid Robotics</h1></header>
+<p>Sensors are the eyes, ears, and skin of humanoid robots, providing critical information about both the robot&#x27;s internal state and the external environment. This chapter explores the various types of sensors used in humanoid robotics and their applications.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="overview-of-sensor-systems">Overview of Sensor Systems<a href="#overview-of-sensor-systems" class="hash-link" aria-label="Direct link to Overview of Sensor Systems" title="Direct link to Overview of Sensor Systems" translate="no">​</a></h2>
+<p>Sensors in humanoid robots serve two primary purposes:</p>
+<ol>
+<li class=""><strong>Proprioceptive sensing</strong>: Monitoring the robot&#x27;s internal state (joint positions, velocities, forces)</li>
+<li class=""><strong>Exteroceptive sensing</strong>: Perceiving the external environment (obstacles, objects, surfaces)</li>
+</ol>
+<p>The integration of multiple sensor types enables humanoid robots to navigate, manipulate objects, and interact safely with their environment.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="types-of-sensors">Types of Sensors<a href="#types-of-sensors" class="hash-link" aria-label="Direct link to Types of Sensors" title="Direct link to Types of Sensors" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="position-sensors">Position Sensors<a href="#position-sensors" class="hash-link" aria-label="Direct link to Position Sensors" title="Direct link to Position Sensors" translate="no">​</a></h3>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="encoders">Encoders<a href="#encoders" class="hash-link" aria-label="Direct link to Encoders" title="Direct link to Encoders" translate="no">​</a></h4>
+<p>Encoders measure joint angles with high precision:</p>
+<ul>
+<li class=""><strong>Absolute encoders</strong>: Provide absolute position information</li>
+<li class=""><strong>Incremental encoders</strong>: Measure relative position changes</li>
+<li class=""><strong>Resolution</strong>: Can achieve sub-degree precision</li>
+<li class=""><strong>Applications</strong>: Joint position control, trajectory tracking</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="potentiometers">Potentiometers<a href="#potentiometers" class="hash-link" aria-label="Direct link to Potentiometers" title="Direct link to Potentiometers" translate="no">​</a></h4>
+<p>Simple position sensors that measure resistance change:</p>
+<ul>
+<li class=""><strong>Cost-effective</strong>: Lower cost than encoders</li>
+<li class=""><strong>Limited precision</strong>: Less accurate than encoders</li>
+<li class=""><strong>Applications</strong>: Basic position feedback</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="inertial-sensors">Inertial Sensors<a href="#inertial-sensors" class="hash-link" aria-label="Direct link to Inertial Sensors" title="Direct link to Inertial Sensors" translate="no">​</a></h3>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="inertial-measurement-units-imus">Inertial Measurement Units (IMUs)<a href="#inertial-measurement-units-imus" class="hash-link" aria-label="Direct link to Inertial Measurement Units (IMUs)" title="Direct link to Inertial Measurement Units (IMUs)" translate="no">​</a></h4>
+<p>IMUs combine accelerometers, gyroscopes, and sometimes magnetometers:</p>
+<ul>
+<li class=""><strong>Accelerometers</strong>: Measure linear acceleration</li>
+<li class=""><strong>Gyroscopes</strong>: Measure angular velocity</li>
+<li class=""><strong>Magnetometers</strong>: Measure magnetic field for orientation reference</li>
+<li class=""><strong>Applications</strong>: Balance control, orientation estimation, motion detection</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="accelerometers">Accelerometers<a href="#accelerometers" class="hash-link" aria-label="Direct link to Accelerometers" title="Direct link to Accelerometers" translate="no">​</a></h4>
+<p>Measure linear acceleration in 3 axes:</p>
+<ul>
+<li class=""><strong>Principle</strong>: Based on piezoelectric or capacitive sensing</li>
+<li class=""><strong>Range</strong>: Typically ±2g to ±16g</li>
+<li class=""><strong>Applications</strong>: Gravity detection, impact sensing, vibration analysis</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="gyroscopes">Gyroscopes<a href="#gyroscopes" class="hash-link" aria-label="Direct link to Gyroscopes" title="Direct link to Gyroscopes" translate="no">​</a></h4>
+<p>Measure angular velocity around 3 axes:</p>
+<ul>
+<li class=""><strong>Principle</strong>: MEMS or optical sensing</li>
+<li class=""><strong>Range</strong>: Typically ±250°/s to ±2000°/s</li>
+<li class=""><strong>Applications</strong>: Balance control, motion tracking</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="force-and-torque-sensors">Force and Torque Sensors<a href="#force-and-torque-sensors" class="hash-link" aria-label="Direct link to Force and Torque Sensors" title="Direct link to Force and Torque Sensors" translate="no">​</a></h3>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="forcetorque-sensors">Force/Torque Sensors<a href="#forcetorque-sensors" class="hash-link" aria-label="Direct link to Force/Torque Sensors" title="Direct link to Force/Torque Sensors" translate="no">​</a></h4>
+<p>Measure forces and torques at joints or end-effectors:</p>
+<ul>
+<li class=""><strong>6-axis sensors</strong>: Measure 3 forces and 3 torques</li>
+<li class=""><strong>Precision</strong>: Millinewton and millinewton-meter resolution</li>
+<li class=""><strong>Applications</strong>: Grasping control, contact detection, interaction control</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="tactile-sensors">Tactile Sensors<a href="#tactile-sensors" class="hash-link" aria-label="Direct link to Tactile Sensors" title="Direct link to Tactile Sensors" translate="no">​</a></h4>
+<p>Provide distributed force sensing over a surface:</p>
+<ul>
+<li class=""><strong>Types</strong>: Resistive, capacitive, piezoelectric</li>
+<li class=""><strong>Resolution</strong>: Hundreds of sensing elements</li>
+<li class=""><strong>Applications</strong>: Grasping, manipulation, surface exploration</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="vision-sensors">Vision Sensors<a href="#vision-sensors" class="hash-link" aria-label="Direct link to Vision Sensors" title="Direct link to Vision Sensors" translate="no">​</a></h3>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="cameras">Cameras<a href="#cameras" class="hash-link" aria-label="Direct link to Cameras" title="Direct link to Cameras" translate="no">​</a></h4>
+<p>Visual sensors provide rich environmental information:</p>
+<ul>
+<li class=""><strong>RGB cameras</strong>: Color image capture</li>
+<li class=""><strong>Resolution</strong>: From VGA to 4K+ resolution</li>
+<li class=""><strong>Applications</strong>: Object recognition, navigation, human interaction</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="stereo-cameras">Stereo Cameras<a href="#stereo-cameras" class="hash-link" aria-label="Direct link to Stereo Cameras" title="Direct link to Stereo Cameras" translate="no">​</a></h4>
+<p>Provide depth information through triangulation:</p>
+<ul>
+<li class=""><strong>Principle</strong>: Two cameras with known baseline</li>
+<li class=""><strong>Resolution</strong>: Depth accuracy varies with distance</li>
+<li class=""><strong>Applications</strong>: 3D reconstruction, obstacle detection</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="time-of-flight-tof-cameras">Time-of-Flight (ToF) Cameras<a href="#time-of-flight-tof-cameras" class="hash-link" aria-label="Direct link to Time-of-Flight (ToF) Cameras" title="Direct link to Time-of-Flight (ToF) Cameras" translate="no">​</a></h4>
+<p>Directly measure depth using light time-of-flight:</p>
+<ul>
+<li class=""><strong>Principle</strong>: Measures time for light pulse to return</li>
+<li class=""><strong>Range</strong>: Typically 0.1m to 5m</li>
+<li class=""><strong>Applications</strong>: Real-time depth mapping, obstacle detection</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="range-sensors">Range Sensors<a href="#range-sensors" class="hash-link" aria-label="Direct link to Range Sensors" title="Direct link to Range Sensors" translate="no">​</a></h3>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="lidar-light-detection-and-ranging">LIDAR (Light Detection and Ranging)<a href="#lidar-light-detection-and-ranging" class="hash-link" aria-label="Direct link to LIDAR (Light Detection and Ranging)" title="Direct link to LIDAR (Light Detection and Ranging)" translate="no">​</a></h4>
+<p>Provides accurate distance measurements:</p>
+<ul>
+<li class=""><strong>Principle</strong>: Laser time-of-flight measurement</li>
+<li class=""><strong>Accuracy</strong>: Millimeter precision</li>
+<li class=""><strong>Applications</strong>: Mapping, navigation, obstacle detection</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="ultrasonic-sensors">Ultrasonic Sensors<a href="#ultrasonic-sensors" class="hash-link" aria-label="Direct link to Ultrasonic Sensors" title="Direct link to Ultrasonic Sensors" translate="no">​</a></h4>
+<p>Use sound waves for distance measurement:</p>
+<ul>
+<li class=""><strong>Principle</strong>: Time-of-flight of ultrasonic pulses</li>
+<li class=""><strong>Range</strong>: Typically 2cm to 4m</li>
+<li class=""><strong>Applications</strong>: Proximity detection, simple obstacle avoidance</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="infrared-sensors">Infrared Sensors<a href="#infrared-sensors" class="hash-link" aria-label="Direct link to Infrared Sensors" title="Direct link to Infrared Sensors" translate="no">​</a></h4>
+<p>Measure distance using infrared light:</p>
+<ul>
+<li class=""><strong>Principle</strong>: Triangulation or time-of-flight</li>
+<li class=""><strong>Range</strong>: Short to medium distances</li>
+<li class=""><strong>Applications</strong>: Object detection, proximity sensing</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="sensor-integration-and-fusion">Sensor Integration and Fusion<a href="#sensor-integration-and-fusion" class="hash-link" aria-label="Direct link to Sensor Integration and Fusion" title="Direct link to Sensor Integration and Fusion" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="sensor-fusion">Sensor Fusion<a href="#sensor-fusion" class="hash-link" aria-label="Direct link to Sensor Fusion" title="Direct link to Sensor Fusion" translate="no">​</a></h3>
+<p>Combining information from multiple sensors to improve accuracy and reliability:</p>
+<ul>
+<li class=""><strong>Kalman filtering</strong>: Optimal fusion for linear systems</li>
+<li class=""><strong>Particle filtering</strong>: Handles non-linear systems and non-Gaussian noise</li>
+<li class=""><strong>Complementary filtering</strong>: Simple fusion of different sensor types</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="data-synchronization">Data Synchronization<a href="#data-synchronization" class="hash-link" aria-label="Direct link to Data Synchronization" title="Direct link to Data Synchronization" translate="no">​</a></h3>
+<p>Ensuring sensor data is properly time-aligned:</p>
+<ul>
+<li class=""><strong>Hardware synchronization</strong>: Trigger multiple sensors simultaneously</li>
+<li class=""><strong>Software interpolation</strong>: Align data to common time base</li>
+<li class=""><strong>Latency compensation</strong>: Account for different sensor delays</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="applications-in-humanoid-robotics">Applications in Humanoid Robotics<a href="#applications-in-humanoid-robotics" class="hash-link" aria-label="Direct link to Applications in Humanoid Robotics" title="Direct link to Applications in Humanoid Robotics" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="balance-and-posture-control">Balance and Posture Control<a href="#balance-and-posture-control" class="hash-link" aria-label="Direct link to Balance and Posture Control" title="Direct link to Balance and Posture Control" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>IMUs</strong>: Provide orientation and acceleration feedback</li>
+<li class=""><strong>Force sensors</strong>: Detect ground contact and CoP (Center of Pressure)</li>
+<li class=""><strong>Integration</strong>: Maintain stability during locomotion</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="navigation-and-mapping">Navigation and Mapping<a href="#navigation-and-mapping" class="hash-link" aria-label="Direct link to Navigation and Mapping" title="Direct link to Navigation and Mapping" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Cameras</strong>: Visual SLAM (Simultaneous Localization and Mapping)</li>
+<li class=""><strong>LIDAR</strong>: Accurate environmental mapping</li>
+<li class=""><strong>IMUs</strong>: Motion estimation and dead reckoning</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="manipulation">Manipulation<a href="#manipulation" class="hash-link" aria-label="Direct link to Manipulation" title="Direct link to Manipulation" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Force/torque sensors</strong>: Grasping force control</li>
+<li class=""><strong>Tactile sensors</strong>: Object contact detection</li>
+<li class=""><strong>Cameras</strong>: Object recognition and pose estimation</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="human-robot-interaction">Human-Robot Interaction<a href="#human-robot-interaction" class="hash-link" aria-label="Direct link to Human-Robot Interaction" title="Direct link to Human-Robot Interaction" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Cameras</strong>: Face detection and gesture recognition</li>
+<li class=""><strong>Microphones</strong>: Speech recognition and sound localization</li>
+<li class=""><strong>Proximity sensors</strong>: Detect human presence</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="sensor-placement-strategies">Sensor Placement Strategies<a href="#sensor-placement-strategies" class="hash-link" aria-label="Direct link to Sensor Placement Strategies" title="Direct link to Sensor Placement Strategies" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="joint-level-sensors">Joint-Level Sensors<a href="#joint-level-sensors" class="hash-link" aria-label="Direct link to Joint-Level Sensors" title="Direct link to Joint-Level Sensors" translate="no">​</a></h3>
+<p>Placed at or near joints for local feedback:</p>
+<ul>
+<li class=""><strong>Advantages</strong>: Direct measurement of joint state</li>
+<li class=""><strong>Disadvantages</strong>: Limited environmental information</li>
+<li class=""><strong>Applications</strong>: Joint control, safety monitoring</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="limb-level-sensors">Limb-Level Sensors<a href="#limb-level-sensors" class="hash-link" aria-label="Direct link to Limb-Level Sensors" title="Direct link to Limb-Level Sensors" translate="no">​</a></h3>
+<p>Distributed along limbs for comprehensive sensing:</p>
+<ul>
+<li class=""><strong>Advantages</strong>: Better environmental awareness</li>
+<li class=""><strong>Disadvantages</strong>: More complex wiring and processing</li>
+<li class=""><strong>Applications</strong>: Contact detection, obstacle avoidance</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="body-level-sensors">Body-Level Sensors<a href="#body-level-sensors" class="hash-link" aria-label="Direct link to Body-Level Sensors" title="Direct link to Body-Level Sensors" translate="no">​</a></h3>
+<p>Placed on the torso for global information:</p>
+<ul>
+<li class=""><strong>Advantages</strong>: Centralized processing</li>
+<li class=""><strong>Disadvantages</strong>: Limited local information</li>
+<li class=""><strong>Applications</strong>: Balance control, orientation estimation</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="challenges-and-limitations">Challenges and Limitations<a href="#challenges-and-limitations" class="hash-link" aria-label="Direct link to Challenges and Limitations" title="Direct link to Challenges and Limitations" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="sensor-noise-and-drift">Sensor Noise and Drift<a href="#sensor-noise-and-drift" class="hash-link" aria-label="Direct link to Sensor Noise and Drift" title="Direct link to Sensor Noise and Drift" translate="no">​</a></h3>
+<p>All sensors have inherent limitations:</p>
+<ul>
+<li class=""><strong>Noise</strong>: Random variations in measurements</li>
+<li class=""><strong>Drift</strong>: Slow changes in sensor characteristics</li>
+<li class=""><strong>Solutions</strong>: Filtering, calibration, sensor fusion</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="environmental-factors">Environmental Factors<a href="#environmental-factors" class="hash-link" aria-label="Direct link to Environmental Factors" title="Direct link to Environmental Factors" translate="no">​</a></h3>
+<p>Sensors can be affected by environmental conditions:</p>
+<ul>
+<li class=""><strong>Temperature</strong>: Affects sensor accuracy and drift</li>
+<li class=""><strong>Humidity</strong>: Can affect some sensor types</li>
+<li class=""><strong>Electromagnetic interference</strong>: Affects electronic sensors</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="computational-requirements">Computational Requirements<a href="#computational-requirements" class="hash-link" aria-label="Direct link to Computational Requirements" title="Direct link to Computational Requirements" translate="no">​</a></h3>
+<p>Processing sensor data requires computational resources:</p>
+<ul>
+<li class=""><strong>Real-time constraints</strong>: Must process data within control cycle</li>
+<li class=""><strong>Bandwidth</strong>: High-resolution sensors generate large data volumes</li>
+<li class=""><strong>Solutions</strong>: Efficient algorithms, parallel processing, edge computing</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="calibration-and-maintenance">Calibration and Maintenance<a href="#calibration-and-maintenance" class="hash-link" aria-label="Direct link to Calibration and Maintenance" title="Direct link to Calibration and Maintenance" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="sensor-calibration">Sensor Calibration<a href="#sensor-calibration" class="hash-link" aria-label="Direct link to Sensor Calibration" title="Direct link to Sensor Calibration" translate="no">​</a></h3>
+<p>Ensuring accurate measurements:</p>
+<ul>
+<li class=""><strong>Factory calibration</strong>: Initial sensor calibration</li>
+<li class=""><strong>Field calibration</strong>: Recalibration in operational environment</li>
+<li class=""><strong>Continuous calibration</strong>: Adaptive calibration during operation</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="fault-detection">Fault Detection<a href="#fault-detection" class="hash-link" aria-label="Direct link to Fault Detection" title="Direct link to Fault Detection" translate="no">​</a></h3>
+<p>Identifying sensor failures:</p>
+<ul>
+<li class=""><strong>Consistency checks</strong>: Compare redundant sensors</li>
+<li class=""><strong>Statistical tests</strong>: Detect unusual measurement patterns</li>
+<li class=""><strong>Model-based detection</strong>: Compare measurements to expected values</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="emerging-sensor-technologies">Emerging Sensor Technologies<a href="#emerging-sensor-technologies" class="hash-link" aria-label="Direct link to Emerging Sensor Technologies" title="Direct link to Emerging Sensor Technologies" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="event-based-cameras">Event-Based Cameras<a href="#event-based-cameras" class="hash-link" aria-label="Direct link to Event-Based Cameras" title="Direct link to Event-Based Cameras" translate="no">​</a></h3>
+<p>Cameras that capture changes rather than frames:</p>
+<ul>
+<li class=""><strong>Advantages</strong>: High temporal resolution, low latency</li>
+<li class=""><strong>Applications</strong>: Fast motion detection, low-power vision</li>
+<li class=""><strong>Challenges</strong>: New processing algorithms required</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="soft-sensors">Soft Sensors<a href="#soft-sensors" class="hash-link" aria-label="Direct link to Soft Sensors" title="Direct link to Soft Sensors" translate="no">​</a></h3>
+<p>Compliant sensors that can deform with contact:</p>
+<ul>
+<li class=""><strong>Advantages</strong>: Safe interaction, distributed sensing</li>
+<li class=""><strong>Applications</strong>: Safe manipulation, human interaction</li>
+<li class=""><strong>Challenges</strong>: Complex signal processing</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="bio-inspired-sensors">Bio-Inspired Sensors<a href="#bio-inspired-sensors" class="hash-link" aria-label="Direct link to Bio-Inspired Sensors" title="Direct link to Bio-Inspired Sensors" translate="no">​</a></h3>
+<p>Sensors that mimic biological systems:</p>
+<ul>
+<li class=""><strong>Advantages</strong>: Efficient, adaptive, robust</li>
+<li class=""><strong>Applications</strong>: Energy-efficient sensing, adaptive perception</li>
+<li class=""><strong>Challenges</strong>: Complex design and manufacturing</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="integration-with-control-systems">Integration with Control Systems<a href="#integration-with-control-systems" class="hash-link" aria-label="Direct link to Integration with Control Systems" title="Direct link to Integration with Control Systems" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="real-time-processing">Real-Time Processing<a href="#real-time-processing" class="hash-link" aria-label="Direct link to Real-Time Processing" title="Direct link to Real-Time Processing" translate="no">​</a></h3>
+<p>Sensors must provide data within control system timing:</p>
+<ul>
+<li class=""><strong>Control frequency</strong>: Typically 100-1000 Hz for humanoid robots</li>
+<li class=""><strong>Latency requirements</strong>: Minimize delay between sensing and action</li>
+<li class=""><strong>Jitter</strong>: Maintain consistent timing for stability</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="communication-protocols">Communication Protocols<a href="#communication-protocols" class="hash-link" aria-label="Direct link to Communication Protocols" title="Direct link to Communication Protocols" translate="no">​</a></h3>
+<p>Sensors communicate with the main control system:</p>
+<ul>
+<li class=""><strong>CAN bus</strong>: Common in robotics for reliable communication</li>
+<li class=""><strong>Ethernet</strong>: High-bandwidth applications</li>
+<li class=""><strong>Wireless</strong>: Flexible but potentially unreliable</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="summary">Summary<a href="#summary" class="hash-link" aria-label="Direct link to Summary" title="Direct link to Summary" translate="no">​</a></h2>
+<p>Sensors are fundamental to humanoid robotics, providing the information needed for balance, navigation, manipulation, and interaction. The integration of multiple sensor types through sensor fusion enables robust and capable robotic systems. As sensor technology continues to advance, humanoid robots will become more capable and safer to operate in human environments. The challenge lies in balancing sensor capabilities with computational requirements, power consumption, and system complexity.</p></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/SalmanO7/humanoid-robotics-book/tree/main/docs/sensors-actuators/sensors.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_JAkA"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/humanoid-robotics-book/docs/reference/bibliography"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Bibliography</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/humanoid-robotics-book/docs/sensors-actuators/actuators"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Actuators in Humanoid Robotics</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#overview-of-sensor-systems" class="table-of-contents__link toc-highlight">Overview of Sensor Systems</a></li><li><a href="#types-of-sensors" class="table-of-contents__link toc-highlight">Types of Sensors</a><ul><li><a href="#position-sensors" class="table-of-contents__link toc-highlight">Position Sensors</a></li><li><a href="#inertial-sensors" class="table-of-contents__link toc-highlight">Inertial Sensors</a></li><li><a href="#force-and-torque-sensors" class="table-of-contents__link toc-highlight">Force and Torque Sensors</a></li><li><a href="#vision-sensors" class="table-of-contents__link toc-highlight">Vision Sensors</a></li><li><a href="#range-sensors" class="table-of-contents__link toc-highlight">Range Sensors</a></li></ul></li><li><a href="#sensor-integration-and-fusion" class="table-of-contents__link toc-highlight">Sensor Integration and Fusion</a><ul><li><a href="#sensor-fusion" class="table-of-contents__link toc-highlight">Sensor Fusion</a></li><li><a href="#data-synchronization" class="table-of-contents__link toc-highlight">Data Synchronization</a></li></ul></li><li><a href="#applications-in-humanoid-robotics" class="table-of-contents__link toc-highlight">Applications in Humanoid Robotics</a><ul><li><a href="#balance-and-posture-control" class="table-of-contents__link toc-highlight">Balance and Posture Control</a></li><li><a href="#navigation-and-mapping" class="table-of-contents__link toc-highlight">Navigation and Mapping</a></li><li><a href="#manipulation" class="table-of-contents__link toc-highlight">Manipulation</a></li><li><a href="#human-robot-interaction" class="table-of-contents__link toc-highlight">Human-Robot Interaction</a></li></ul></li><li><a href="#sensor-placement-strategies" class="table-of-contents__link toc-highlight">Sensor Placement Strategies</a><ul><li><a href="#joint-level-sensors" class="table-of-contents__link toc-highlight">Joint-Level Sensors</a></li><li><a href="#limb-level-sensors" class="table-of-contents__link toc-highlight">Limb-Level Sensors</a></li><li><a href="#body-level-sensors" class="table-of-contents__link toc-highlight">Body-Level Sensors</a></li></ul></li><li><a href="#challenges-and-limitations" class="table-of-contents__link toc-highlight">Challenges and Limitations</a><ul><li><a href="#sensor-noise-and-drift" class="table-of-contents__link toc-highlight">Sensor Noise and Drift</a></li><li><a href="#environmental-factors" class="table-of-contents__link toc-highlight">Environmental Factors</a></li><li><a href="#computational-requirements" class="table-of-contents__link toc-highlight">Computational Requirements</a></li></ul></li><li><a href="#calibration-and-maintenance" class="table-of-contents__link toc-highlight">Calibration and Maintenance</a><ul><li><a href="#sensor-calibration" class="table-of-contents__link toc-highlight">Sensor Calibration</a></li><li><a href="#fault-detection" class="table-of-contents__link toc-highlight">Fault Detection</a></li></ul></li><li><a href="#emerging-sensor-technologies" class="table-of-contents__link toc-highlight">Emerging Sensor Technologies</a><ul><li><a href="#event-based-cameras" class="table-of-contents__link toc-highlight">Event-Based Cameras</a></li><li><a href="#soft-sensors" class="table-of-contents__link toc-highlight">Soft Sensors</a></li><li><a href="#bio-inspired-sensors" class="table-of-contents__link toc-highlight">Bio-Inspired Sensors</a></li></ul></li><li><a href="#integration-with-control-systems" class="table-of-contents__link toc-highlight">Integration with Control Systems</a><ul><li><a href="#real-time-processing" class="table-of-contents__link toc-highlight">Real-Time Processing</a></li><li><a href="#communication-protocols" class="table-of-contents__link toc-highlight">Communication Protocols</a></li></ul></li><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Content</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/humanoid-robotics-book/docs/intro">Introduction</a></li><li class="footer__item"><a class="footer__link-item" href="/humanoid-robotics-book/docs/fundamentals/kinematics">Fundamentals</a></li><li class="footer__item"><a class="footer__link-item" href="/humanoid-robotics-book/docs/sensors-actuators/sensors">Sensors &amp; Actuators</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Community</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://stackoverflow.com/questions/tagged/humanoid-robotics" target="_blank" rel="noopener noreferrer" class="footer__link-item">Stack Overflow<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://discordapp.com/invite/humanoid-robotics" target="_blank" rel="noopener noreferrer" class="footer__link-item">Discord<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/SalmanO7/humanoid-robotics-book" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2025 Physical AI & Humanoid Robotics Book. Built with Docusaurus.</div></div></div></footer></div>
+</body>
+</html>

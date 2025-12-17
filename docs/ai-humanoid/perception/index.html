@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-ai-humanoid/perception" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.9.2">
+<title data-rh="true">AI Perception in Humanoid Robotics | Physical AI &amp; Humanoid Robotics</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://SalmanO7.github.io/humanoid-robotics-book/img/docusaurus-social-card.svg"><meta data-rh="true" name="twitter:image" content="https://SalmanO7.github.io/humanoid-robotics-book/img/docusaurus-social-card.svg"><meta data-rh="true" property="og:url" content="https://SalmanO7.github.io/humanoid-robotics-book/docs/ai-humanoid/perception"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="keywords" content="humanoid robotics, physical AI, robotics, artificial intelligence, kinematics, dynamics, control systems, sensors, actuators, ROS, Python robotics"><meta data-rh="true" name="og:title" content="Physical AI &amp; Humanoid Robotics - Complete Guide"><meta data-rh="true" name="og:description" content="Learn about humanoid robotics, AI integration, kinematics, dynamics, and practical implementation."><meta data-rh="true" name="og:type" content="website"><meta data-rh="true" name="og:url" content="https://salmano7.github.io/humanoid-robotics-book/"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="AI Perception in Humanoid Robotics | Physical AI &amp; Humanoid Robotics"><meta data-rh="true" name="description" content="AI perception enables humanoid robots to understand and interpret their environment, forming the foundation for intelligent behavior and interaction. This chapter explores how artificial intelligence powers the sensory processing systems of humanoid robots."><meta data-rh="true" property="og:description" content="AI perception enables humanoid robots to understand and interpret their environment, forming the foundation for intelligent behavior and interaction. This chapter explores how artificial intelligence powers the sensory processing systems of humanoid robots."><link data-rh="true" rel="icon" href="/humanoid-robotics-book/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://SalmanO7.github.io/humanoid-robotics-book/docs/ai-humanoid/perception"><link data-rh="true" rel="alternate" href="https://SalmanO7.github.io/humanoid-robotics-book/docs/ai-humanoid/perception" hreflang="en"><link data-rh="true" rel="alternate" href="https://SalmanO7.github.io/humanoid-robotics-book/docs/ai-humanoid/perception" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI Perception in Humanoid Robotics","item":"https://SalmanO7.github.io/humanoid-robotics-book/docs/ai-humanoid/perception"}]}</script><script src="/js/chatbot.js" async></script><link rel="stylesheet" href="/humanoid-robotics-book/assets/css/styles.7b73fd70.css">
+<script src="/humanoid-robotics-book/assets/js/runtime~main.3ef953ef.js" defer="defer"></script>
+<script src="/humanoid-robotics-book/assets/js/main.c591cf39.js" defer="defer"></script>
+</head>
+<body class="navigation-with-keyboard">
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/humanoid-robotics-book/img/logo.svg"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/humanoid-robotics-book/docs/intro"><div class="navbar__logo"><img src="/humanoid-robotics-book/img/logo.svg" alt="Robotics Book Logo" class="themedComponent_mlkZ themedComponent--light_NVdE"><img src="/humanoid-robotics-book/img/logo.svg" alt="Robotics Book Logo" class="themedComponent_mlkZ themedComponent--dark_xIcU"></div><b class="navbar__title text--truncate">Physical AI &amp; Humanoid Robotics</b></a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/humanoid-robotics-book/docs/intro">Book</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href="https://github.com/SalmanO7/humanoid-robotics-book" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/humanoid-robotics-book/docs/intro"><span title="Introduction to Physical AI &amp; Humanoid Robotics" class="linkLabel_WmDU">Introduction to Physical AI &amp; Humanoid Robotics</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/humanoid-robotics-book/docs/next-steps"><span title="Summary and Next Steps" class="linkLabel_WmDU">Summary and Next Steps</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" href="/humanoid-robotics-book/docs/ai-humanoid/perception"><span title="ai-humanoid" class="categoryLinkLabel_W154">ai-humanoid</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/humanoid-robotics-book/docs/ai-humanoid/perception"><span title="AI Perception in Humanoid Robotics" class="linkLabel_WmDU">AI Perception in Humanoid Robotics</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/humanoid-robotics-book/docs/ai-humanoid/planning"><span title="AI Planning in Humanoid Robotics" class="linkLabel_WmDU">AI Planning in Humanoid Robotics</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/humanoid-robotics-book/docs/ai-humanoid/learning"><span title="AI Learning in Humanoid Robotics" class="linkLabel_WmDU">AI Learning in Humanoid Robotics</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/humanoid-robotics-book/docs/code-examples/python-basics"><span title="code-examples" class="categoryLinkLabel_W154">code-examples</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/humanoid-robotics-book/docs/fundamentals/kinematics"><span title="fundamentals" class="categoryLinkLabel_W154">fundamentals</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/humanoid-robotics-book/docs/getting-started/overview"><span title="getting-started" class="categoryLinkLabel_W154">getting-started</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/humanoid-robotics-book/docs/interactive-demos/mcp-integration"><span title="interactive-demos" class="categoryLinkLabel_W154">interactive-demos</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/humanoid-robotics-book/docs/reference/glossary"><span title="reference" class="categoryLinkLabel_W154">reference</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/humanoid-robotics-book/docs/sensors-actuators/sensors"><span title="sensors-actuators" class="categoryLinkLabel_W154">sensors-actuators</span></a></div></li></ul></nav></div></div></aside><main class="docMainContainer_TBSr"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/humanoid-robotics-book/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_YNFT"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">ai-humanoid</span></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">AI Perception in Humanoid Robotics</span></li></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>AI Perception in Humanoid Robotics</h1></header>
+<p>AI perception enables humanoid robots to understand and interpret their environment, forming the foundation for intelligent behavior and interaction. This chapter explores how artificial intelligence powers the sensory processing systems of humanoid robots.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="overview-of-ai-perception">Overview of AI Perception<a href="#overview-of-ai-perception" class="hash-link" aria-label="Direct link to Overview of AI Perception" title="Direct link to Overview of AI Perception" translate="no">​</a></h2>
+<p>Perception in humanoid robots involves processing sensory data to extract meaningful information about:</p>
+<ul>
+<li class=""><strong>Environment</strong>: Objects, obstacles, surfaces, layouts</li>
+<li class=""><strong>Humans</strong>: Detection, recognition, intention understanding</li>
+<li class=""><strong>Robot state</strong>: Self-awareness and proprioceptive understanding</li>
+<li class=""><strong>Task context</strong>: Understanding the current situation and goals</li>
+</ul>
+<p>AI perception transforms raw sensor data into actionable knowledge for decision-making and control.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="computer-vision">Computer Vision<a href="#computer-vision" class="hash-link" aria-label="Direct link to Computer Vision" title="Direct link to Computer Vision" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="object-detection-and-recognition">Object Detection and Recognition<a href="#object-detection-and-recognition" class="hash-link" aria-label="Direct link to Object Detection and Recognition" title="Direct link to Object Detection and Recognition" translate="no">​</a></h3>
+<p>AI algorithms identify and classify objects in the environment:</p>
+<ul>
+<li class=""><strong>Convolutional Neural Networks (CNNs)</strong>: Feature extraction and classification</li>
+<li class=""><strong>YOLO (You Only Look Once)</strong>: Real-time object detection</li>
+<li class=""><strong>Faster R-CNN</strong>: Accurate but computationally intensive detection</li>
+<li class=""><strong>Applications</strong>: Grasping target identification, scene understanding</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="semantic-segmentation">Semantic Segmentation<a href="#semantic-segmentation" class="hash-link" aria-label="Direct link to Semantic Segmentation" title="Direct link to Semantic Segmentation" translate="no">​</a></h3>
+<p>Pixel-level classification of image content:</p>
+<ul>
+<li class=""><strong>Deep learning</strong>: U-Net, DeepLab architectures</li>
+<li class=""><strong>Output</strong>: Each pixel labeled with object class</li>
+<li class=""><strong>Applications</strong>: Navigation, manipulation planning, environment mapping</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="3d-object-recognition">3D Object Recognition<a href="#3d-object-recognition" class="hash-link" aria-label="Direct link to 3D Object Recognition" title="Direct link to 3D Object Recognition" translate="no">​</a></h3>
+<p>Understanding objects in three-dimensional space:</p>
+<ul>
+<li class=""><strong>Multi-view fusion</strong>: Combining multiple camera views</li>
+<li class=""><strong>Depth information</strong>: Using stereo, ToF, or structured light</li>
+<li class=""><strong>Point cloud processing</strong>: Deep learning on 3D point clouds</li>
+<li class=""><strong>Applications</strong>: Grasping, navigation, interaction planning</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="human-detection-and-tracking">Human Detection and Tracking<a href="#human-detection-and-tracking" class="hash-link" aria-label="Direct link to Human Detection and Tracking" title="Direct link to Human Detection and Tracking" translate="no">​</a></h3>
+<p>Critical for human-robot interaction:</p>
+<ul>
+<li class=""><strong>Pose estimation</strong>: Identifying human body joints and posture</li>
+<li class=""><strong>Face recognition</strong>: Individual identification and emotion detection</li>
+<li class=""><strong>Gaze tracking</strong>: Understanding human attention</li>
+<li class=""><strong>Applications</strong>: Social interaction, safety, assistance</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="visual-slam">Visual SLAM<a href="#visual-slam" class="hash-link" aria-label="Direct link to Visual SLAM" title="Direct link to Visual SLAM" translate="no">​</a></h3>
+<p>Simultaneous Localization and Mapping:</p>
+<ul>
+<li class=""><strong>Feature-based</strong>: Detecting and tracking visual features</li>
+<li class=""><strong>Direct methods</strong>: Using pixel intensity directly</li>
+<li class=""><strong>Deep learning</strong>: Learning-based SLAM</li>
+<li class=""><strong>Applications</strong>: Navigation, mapping, localization</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="audio-processing">Audio Processing<a href="#audio-processing" class="hash-link" aria-label="Direct link to Audio Processing" title="Direct link to Audio Processing" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="speech-recognition">Speech Recognition<a href="#speech-recognition" class="hash-link" aria-label="Direct link to Speech Recognition" title="Direct link to Speech Recognition" translate="no">​</a></h3>
+<p>Converting speech to text:</p>
+<ul>
+<li class=""><strong>Deep neural networks</strong>: End-to-end speech recognition</li>
+<li class=""><strong>Acoustic models</strong>: Converting audio to phonemes</li>
+<li class=""><strong>Language models</strong>: Converting phonemes to words</li>
+<li class=""><strong>Applications</strong>: Voice commands, natural interaction</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="speaker-identification">Speaker Identification<a href="#speaker-identification" class="hash-link" aria-label="Direct link to Speaker Identification" title="Direct link to Speaker Identification" translate="no">​</a></h3>
+<p>Recognizing individual speakers:</p>
+<ul>
+<li class=""><strong>Voice biometrics</strong>: Unique voice pattern recognition</li>
+<li class=""><strong>Feature extraction</strong>: MFCC, spectral features</li>
+<li class=""><strong>Applications</strong>: Personalized interaction, security</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="sound-source-localization">Sound Source Localization<a href="#sound-source-localization" class="hash-link" aria-label="Direct link to Sound Source Localization" title="Direct link to Sound Source Localization" translate="no">​</a></h3>
+<p>Determining location of sounds:</p>
+<ul>
+<li class=""><strong>Microphone arrays</strong>: Using time delay of arrival</li>
+<li class=""><strong>Applications</strong>: Attention direction, spatial awareness</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="environmental-sound-recognition">Environmental Sound Recognition<a href="#environmental-sound-recognition" class="hash-link" aria-label="Direct link to Environmental Sound Recognition" title="Direct link to Environmental Sound Recognition" translate="no">​</a></h3>
+<p>Understanding non-speech sounds:</p>
+<ul>
+<li class=""><strong>Context awareness</strong>: Detecting doors, alarms, traffic</li>
+<li class=""><strong>Machine learning</strong>: Pattern recognition in audio</li>
+<li class=""><strong>Applications</strong>: Situation awareness, safety</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="tactile-perception">Tactile Perception<a href="#tactile-perception" class="hash-link" aria-label="Direct link to Tactile Perception" title="Direct link to Tactile Perception" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="forcetorque-sensing">Force/Torque Sensing<a href="#forcetorque-sensing" class="hash-link" aria-label="Direct link to Force/Torque Sensing" title="Direct link to Force/Torque Sensing" translate="no">​</a></h3>
+<p>Understanding interaction forces:</p>
+<ul>
+<li class=""><strong>Contact detection</strong>: Identifying when contact occurs</li>
+<li class=""><strong>Force control</strong>: Maintaining desired interaction forces</li>
+<li class=""><strong>Applications</strong>: Grasping, manipulation, safe interaction</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="tactile-arrays">Tactile Arrays<a href="#tactile-arrays" class="hash-link" aria-label="Direct link to Tactile Arrays" title="Direct link to Tactile Arrays" translate="no">​</a></h3>
+<p>Distributed touch sensing:</p>
+<ul>
+<li class=""><strong>Pressure distribution</strong>: Understanding grasp stability</li>
+<li class=""><strong>Texture recognition</strong>: Identifying object properties</li>
+<li class=""><strong>Applications</strong>: Dexterity, manipulation, quality control</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="haptic-feedback">Haptic Feedback<a href="#haptic-feedback" class="hash-link" aria-label="Direct link to Haptic Feedback" title="Direct link to Haptic Feedback" translate="no">​</a></h3>
+<p>Providing tactile information to humans:</p>
+<ul>
+<li class=""><strong>Force feedback</strong>: Through compliant actuators</li>
+<li class=""><strong>Applications</strong>: Teleoperation, human-robot interaction</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="multi-sensor-fusion">Multi-Sensor Fusion<a href="#multi-sensor-fusion" class="hash-link" aria-label="Direct link to Multi-Sensor Fusion" title="Direct link to Multi-Sensor Fusion" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="sensor-integration">Sensor Integration<a href="#sensor-integration" class="hash-link" aria-label="Direct link to Sensor Integration" title="Direct link to Sensor Integration" translate="no">​</a></h3>
+<p>Combining information from multiple sensors:</p>
+<ul>
+<li class=""><strong>Kalman filtering</strong>: Optimal fusion for linear systems</li>
+<li class=""><strong>Particle filtering</strong>: Handling non-linear systems</li>
+<li class=""><strong>Deep learning</strong>: Learning sensor relationships</li>
+<li class=""><strong>Applications</strong>: Robust perception, uncertainty handling</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="cross-modal-learning">Cross-Modal Learning<a href="#cross-modal-learning" class="hash-link" aria-label="Direct link to Cross-Modal Learning" title="Direct link to Cross-Modal Learning" translate="no">​</a></h3>
+<p>Learning relationships between different sensory modalities:</p>
+<ul>
+<li class=""><strong>Visual-auditory</strong>: Associating sounds with visual events</li>
+<li class=""><strong>Visual-tactile</strong>: Associating visual appearance with tactile properties</li>
+<li class=""><strong>Applications</strong>: Enhanced perception, missing sensor compensation</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="temporal-fusion">Temporal Fusion<a href="#temporal-fusion" class="hash-link" aria-label="Direct link to Temporal Fusion" title="Direct link to Temporal Fusion" translate="no">​</a></h3>
+<p>Incorporating temporal information:</p>
+<ul>
+<li class=""><strong>Tracking</strong>: Maintaining object identities over time</li>
+<li class=""><strong>Prediction</strong>: Anticipating future states</li>
+<li class=""><strong>Applications</strong>: Motion prediction, behavior understanding</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="learning-based-perception">Learning-Based Perception<a href="#learning-based-perception" class="hash-link" aria-label="Direct link to Learning-Based Perception" title="Direct link to Learning-Based Perception" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="deep-learning-approaches">Deep Learning Approaches<a href="#deep-learning-approaches" class="hash-link" aria-label="Direct link to Deep Learning Approaches" title="Direct link to Deep Learning Approaches" translate="no">​</a></h3>
+<p>Neural networks for perception tasks:</p>
+<ul>
+<li class=""><strong>Supervised learning</strong>: Training with labeled data</li>
+<li class=""><strong>Unsupervised learning</strong>: Discovering patterns in data</li>
+<li class=""><strong>Reinforcement learning</strong>: Learning through interaction</li>
+<li class=""><strong>Applications</strong>: All perception tasks</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="transfer-learning">Transfer Learning<a href="#transfer-learning" class="hash-link" aria-label="Direct link to Transfer Learning" title="Direct link to Transfer Learning" translate="no">​</a></h3>
+<p>Applying knowledge from one domain to another:</p>
+<ul>
+<li class=""><strong>Pre-trained models</strong>: Using models trained on large datasets</li>
+<li class=""><strong>Domain adaptation</strong>: Adapting to new environments</li>
+<li class=""><strong>Applications</strong>: Faster deployment, reduced training data needs</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="online-learning">Online Learning<a href="#online-learning" class="hash-link" aria-label="Direct link to Online Learning" title="Direct link to Online Learning" translate="no">​</a></h3>
+<p>Learning during robot operation:</p>
+<ul>
+<li class=""><strong>Adaptation</strong>: Adjusting to new environments or tasks</li>
+<li class=""><strong>Continual learning</strong>: Learning new concepts without forgetting old ones</li>
+<li class=""><strong>Applications</strong>: Lifelong learning, personalization</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="context-aware-perception">Context-Aware Perception<a href="#context-aware-perception" class="hash-link" aria-label="Direct link to Context-Aware Perception" title="Direct link to Context-Aware Perception" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="scene-understanding">Scene Understanding<a href="#scene-understanding" class="hash-link" aria-label="Direct link to Scene Understanding" title="Direct link to Scene Understanding" translate="no">​</a></h3>
+<p>Comprehending the overall situation:</p>
+<ul>
+<li class=""><strong>Object relationships</strong>: Understanding spatial and functional relationships</li>
+<li class=""><strong>Activity recognition</strong>: Identifying ongoing activities</li>
+<li class=""><strong>Applications</strong>: Contextual interaction, assistance</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="intent-recognition">Intent Recognition<a href="#intent-recognition" class="hash-link" aria-label="Direct link to Intent Recognition" title="Direct link to Intent Recognition" translate="no">​</a></h3>
+<p>Understanding human intentions:</p>
+<ul>
+<li class=""><strong>Behavior analysis</strong>: Interpreting human actions</li>
+<li class=""><strong>Goal inference</strong>: Predicting human goals</li>
+<li class=""><strong>Applications</strong>: Proactive assistance, safe interaction</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="social-context">Social Context<a href="#social-context" class="hash-link" aria-label="Direct link to Social Context" title="Direct link to Social Context" translate="no">​</a></h3>
+<p>Understanding social situations:</p>
+<ul>
+<li class=""><strong>Group dynamics</strong>: Recognizing social groups and roles</li>
+<li class=""><strong>Social norms</strong>: Understanding appropriate behavior</li>
+<li class=""><strong>Applications</strong>: Social robotics, group interaction</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="real-time-processing">Real-Time Processing<a href="#real-time-processing" class="hash-link" aria-label="Direct link to Real-Time Processing" title="Direct link to Real-Time Processing" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="edge-computing">Edge Computing<a href="#edge-computing" class="hash-link" aria-label="Direct link to Edge Computing" title="Direct link to Edge Computing" translate="no">​</a></h3>
+<p>Processing perception tasks on the robot:</p>
+<ul>
+<li class=""><strong>Latency</strong>: Reduced delay for real-time control</li>
+<li class=""><strong>Privacy</strong>: Processing sensitive data locally</li>
+<li class=""><strong>Bandwidth</strong>: Reduced communication requirements</li>
+<li class=""><strong>Challenges</strong>: Limited computational resources</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="model-optimization">Model Optimization<a href="#model-optimization" class="hash-link" aria-label="Direct link to Model Optimization" title="Direct link to Model Optimization" translate="no">​</a></h3>
+<p>Optimizing neural networks for robot deployment:</p>
+<ul>
+<li class=""><strong>Quantization</strong>: Reducing precision for faster inference</li>
+<li class=""><strong>Pruning</strong>: Removing unnecessary network connections</li>
+<li class=""><strong>Knowledge distillation</strong>: Creating smaller, faster student models</li>
+<li class=""><strong>Applications</strong>: Real-time perception on robots</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="asynchronous-processing">Asynchronous Processing<a href="#asynchronous-processing" class="hash-link" aria-label="Direct link to Asynchronous Processing" title="Direct link to Asynchronous Processing" translate="no">​</a></h3>
+<p>Handling different sensors at different rates:</p>
+<ul>
+<li class=""><strong>Variable rates</strong>: Different sensors have different update rates</li>
+<li class=""><strong>Event-based</strong>: Processing only when significant changes occur</li>
+<li class=""><strong>Applications</strong>: Efficient resource utilization</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="challenges-and-limitations">Challenges and Limitations<a href="#challenges-and-limitations" class="hash-link" aria-label="Direct link to Challenges and Limitations" title="Direct link to Challenges and Limitations" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="computational-requirements">Computational Requirements<a href="#computational-requirements" class="hash-link" aria-label="Direct link to Computational Requirements" title="Direct link to Computational Requirements" translate="no">​</a></h3>
+<p>AI perception can be computationally intensive:</p>
+<ul>
+<li class=""><strong>Resource constraints</strong>: Limited computational power on robots</li>
+<li class=""><strong>Power consumption</strong>: Important for battery-powered robots</li>
+<li class=""><strong>Solutions</strong>: Model optimization, edge computing, efficient algorithms</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="robustness">Robustness<a href="#robustness" class="hash-link" aria-label="Direct link to Robustness" title="Direct link to Robustness" translate="no">​</a></h3>
+<p>Perception systems must handle real-world variability:</p>
+<ul>
+<li class=""><strong>Lighting conditions</strong>: Indoor, outdoor, changing lighting</li>
+<li class=""><strong>Occlusions</strong>: Objects partially hidden</li>
+<li class=""><strong>Environmental conditions</strong>: Dust, fog, weather</li>
+<li class=""><strong>Solutions</strong>: Data augmentation, robust architectures</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="safety-and-reliability">Safety and Reliability<a href="#safety-and-reliability" class="hash-link" aria-label="Direct link to Safety and Reliability" title="Direct link to Safety and Reliability" translate="no">​</a></h3>
+<p>Perception errors can have serious consequences:</p>
+<ul>
+<li class=""><strong>Fail-safe operation</strong>: Safe behavior when perception fails</li>
+<li class=""><strong>Uncertainty quantification</strong>: Understanding when perception is uncertain</li>
+<li class=""><strong>Validation</strong>: Testing perception systems thoroughly</li>
+<li class=""><strong>Standards</strong>: Compliance with safety requirements</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="applications-in-humanoid-robotics">Applications in Humanoid Robotics<a href="#applications-in-humanoid-robotics" class="hash-link" aria-label="Direct link to Applications in Humanoid Robotics" title="Direct link to Applications in Humanoid Robotics" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="navigation">Navigation<a href="#navigation" class="hash-link" aria-label="Direct link to Navigation" title="Direct link to Navigation" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Obstacle detection</strong>: Avoiding collisions</li>
+<li class=""><strong>Path planning</strong>: Finding safe routes</li>
+<li class=""><strong>Localization</strong>: Understanding robot position</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="manipulation">Manipulation<a href="#manipulation" class="hash-link" aria-label="Direct link to Manipulation" title="Direct link to Manipulation" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Object recognition</strong>: Identifying grasp targets</li>
+<li class=""><strong>Pose estimation</strong>: Determining object position and orientation</li>
+<li class=""><strong>Grasp planning</strong>: Planning stable grasps</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="human-robot-interaction">Human-Robot Interaction<a href="#human-robot-interaction" class="hash-link" aria-label="Direct link to Human-Robot Interaction" title="Direct link to Human-Robot Interaction" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Face detection</strong>: Initiating social interaction</li>
+<li class=""><strong>Gesture recognition</strong>: Understanding human commands</li>
+<li class=""><strong>Emotion recognition</strong>: Responding appropriately to human emotions</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="monitoring-and-assistance">Monitoring and Assistance<a href="#monitoring-and-assistance" class="hash-link" aria-label="Direct link to Monitoring and Assistance" title="Direct link to Monitoring and Assistance" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Activity recognition</strong>: Understanding human activities</li>
+<li class=""><strong>Fall detection</strong>: Detecting emergencies</li>
+<li class=""><strong>Health monitoring</strong>: Observing human condition</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="emerging-technologies">Emerging Technologies<a href="#emerging-technologies" class="hash-link" aria-label="Direct link to Emerging Technologies" title="Direct link to Emerging Technologies" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="neuromorphic-computing">Neuromorphic Computing<a href="#neuromorphic-computing" class="hash-link" aria-label="Direct link to Neuromorphic Computing" title="Direct link to Neuromorphic Computing" translate="no">​</a></h3>
+<p>Hardware designed to mimic neural processing:</p>
+<ul>
+<li class=""><strong>Advantages</strong>: Energy efficiency, event-based processing</li>
+<li class=""><strong>Applications</strong>: Real-time perception, low-power operation</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="event-based-sensors">Event-Based Sensors<a href="#event-based-sensors" class="hash-link" aria-label="Direct link to Event-Based Sensors" title="Direct link to Event-Based Sensors" translate="no">​</a></h3>
+<p>Sensors that respond to changes rather than absolute values:</p>
+<ul>
+<li class=""><strong>Advantages</strong>: Low latency, low data rate</li>
+<li class=""><strong>Applications</strong>: Fast motion detection, low-power perception</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="foundation-models">Foundation Models<a href="#foundation-models" class="hash-link" aria-label="Direct link to Foundation Models" title="Direct link to Foundation Models" translate="no">​</a></h3>
+<p>Large pre-trained models for general perception:</p>
+<ul>
+<li class=""><strong>Advantages</strong>: Generalizable across tasks and domains</li>
+<li class=""><strong>Challenges</strong>: Computational requirements, adaptation</li>
+<li class=""><strong>Applications</strong>: General-purpose perception systems</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="integration-with-control-systems">Integration with Control Systems<a href="#integration-with-control-systems" class="hash-link" aria-label="Direct link to Integration with Control Systems" title="Direct link to Integration with Control Systems" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="perception-action-loops">Perception-Action Loops<a href="#perception-action-loops" class="hash-link" aria-label="Direct link to Perception-Action Loops" title="Direct link to Perception-Action Loops" translate="no">​</a></h3>
+<p>Tight integration between perception and action:</p>
+<ul>
+<li class=""><strong>Real-time requirements</strong>: Perception results needed within control cycles</li>
+<li class=""><strong>Feedback control</strong>: Actions based on perceptual state</li>
+<li class=""><strong>Coordination</strong>: Synchronizing perception and action</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="attention-mechanisms">Attention Mechanisms<a href="#attention-mechanisms" class="hash-link" aria-label="Direct link to Attention Mechanisms" title="Direct link to Attention Mechanisms" translate="no">​</a></h3>
+<p>Focusing processing on relevant information:</p>
+<ul>
+<li class=""><strong>Selective attention</strong>: Processing only important sensory data</li>
+<li class=""><strong>Active perception</strong>: Moving sensors to gather relevant information</li>
+<li class=""><strong>Applications</strong>: Efficient processing, task-focused operation</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="performance-metrics">Performance Metrics<a href="#performance-metrics" class="hash-link" aria-label="Direct link to Performance Metrics" title="Direct link to Performance Metrics" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="accuracy">Accuracy<a href="#accuracy" class="hash-link" aria-label="Direct link to Accuracy" title="Direct link to Accuracy" translate="no">​</a></h3>
+<p>Correctness of perception results:</p>
+<ul>
+<li class=""><strong>Object detection</strong>: Precision and recall</li>
+<li class=""><strong>Classification</strong>: Accuracy, F1-score</li>
+<li class=""><strong>Localization</strong>: Position error, orientation error</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="latency">Latency<a href="#latency" class="hash-link" aria-label="Direct link to Latency" title="Direct link to Latency" translate="no">​</a></h3>
+<p>Time from sensing to perception result:</p>
+<ul>
+<li class=""><strong>Importance</strong>: Critical for real-time control</li>
+<li class=""><strong>Requirements</strong>: Typically &lt;50ms for control applications</li>
+<li class=""><strong>Measurement</strong>: Processing time, system latency</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="robustness-1">Robustness<a href="#robustness-1" class="hash-link" aria-label="Direct link to Robustness" title="Direct link to Robustness" translate="no">​</a></h3>
+<p>Performance under varying conditions:</p>
+<ul>
+<li class=""><strong>Metrics</strong>: Performance degradation under different conditions</li>
+<li class=""><strong>Evaluation</strong>: Testing across environmental variations</li>
+<li class=""><strong>Importance</strong>: Safety and reliability</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="summary">Summary<a href="#summary" class="hash-link" aria-label="Direct link to Summary" title="Direct link to Summary" translate="no">​</a></h2>
+<p>AI perception is fundamental to autonomous humanoid robots, enabling them to understand and interact with their environment. The field combines computer vision, audio processing, machine learning, and sensor fusion to transform raw sensor data into meaningful knowledge. Modern approaches increasingly rely on deep learning and neural networks, while facing challenges in computational efficiency, robustness, and safety. As perception technology advances, humanoid robots will become more capable of operating autonomously in complex, unstructured environments. The integration of perception with control and action systems enables truly intelligent robotic behavior.</p></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/SalmanO7/humanoid-robotics-book/tree/main/docs/ai-humanoid/perception.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_JAkA"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/humanoid-robotics-book/docs/next-steps"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Summary and Next Steps</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/humanoid-robotics-book/docs/ai-humanoid/planning"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">AI Planning in Humanoid Robotics</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#overview-of-ai-perception" class="table-of-contents__link toc-highlight">Overview of AI Perception</a></li><li><a href="#computer-vision" class="table-of-contents__link toc-highlight">Computer Vision</a><ul><li><a href="#object-detection-and-recognition" class="table-of-contents__link toc-highlight">Object Detection and Recognition</a></li><li><a href="#semantic-segmentation" class="table-of-contents__link toc-highlight">Semantic Segmentation</a></li><li><a href="#3d-object-recognition" class="table-of-contents__link toc-highlight">3D Object Recognition</a></li><li><a href="#human-detection-and-tracking" class="table-of-contents__link toc-highlight">Human Detection and Tracking</a></li><li><a href="#visual-slam" class="table-of-contents__link toc-highlight">Visual SLAM</a></li></ul></li><li><a href="#audio-processing" class="table-of-contents__link toc-highlight">Audio Processing</a><ul><li><a href="#speech-recognition" class="table-of-contents__link toc-highlight">Speech Recognition</a></li><li><a href="#speaker-identification" class="table-of-contents__link toc-highlight">Speaker Identification</a></li><li><a href="#sound-source-localization" class="table-of-contents__link toc-highlight">Sound Source Localization</a></li><li><a href="#environmental-sound-recognition" class="table-of-contents__link toc-highlight">Environmental Sound Recognition</a></li></ul></li><li><a href="#tactile-perception" class="table-of-contents__link toc-highlight">Tactile Perception</a><ul><li><a href="#forcetorque-sensing" class="table-of-contents__link toc-highlight">Force/Torque Sensing</a></li><li><a href="#tactile-arrays" class="table-of-contents__link toc-highlight">Tactile Arrays</a></li><li><a href="#haptic-feedback" class="table-of-contents__link toc-highlight">Haptic Feedback</a></li></ul></li><li><a href="#multi-sensor-fusion" class="table-of-contents__link toc-highlight">Multi-Sensor Fusion</a><ul><li><a href="#sensor-integration" class="table-of-contents__link toc-highlight">Sensor Integration</a></li><li><a href="#cross-modal-learning" class="table-of-contents__link toc-highlight">Cross-Modal Learning</a></li><li><a href="#temporal-fusion" class="table-of-contents__link toc-highlight">Temporal Fusion</a></li></ul></li><li><a href="#learning-based-perception" class="table-of-contents__link toc-highlight">Learning-Based Perception</a><ul><li><a href="#deep-learning-approaches" class="table-of-contents__link toc-highlight">Deep Learning Approaches</a></li><li><a href="#transfer-learning" class="table-of-contents__link toc-highlight">Transfer Learning</a></li><li><a href="#online-learning" class="table-of-contents__link toc-highlight">Online Learning</a></li></ul></li><li><a href="#context-aware-perception" class="table-of-contents__link toc-highlight">Context-Aware Perception</a><ul><li><a href="#scene-understanding" class="table-of-contents__link toc-highlight">Scene Understanding</a></li><li><a href="#intent-recognition" class="table-of-contents__link toc-highlight">Intent Recognition</a></li><li><a href="#social-context" class="table-of-contents__link toc-highlight">Social Context</a></li></ul></li><li><a href="#real-time-processing" class="table-of-contents__link toc-highlight">Real-Time Processing</a><ul><li><a href="#edge-computing" class="table-of-contents__link toc-highlight">Edge Computing</a></li><li><a href="#model-optimization" class="table-of-contents__link toc-highlight">Model Optimization</a></li><li><a href="#asynchronous-processing" class="table-of-contents__link toc-highlight">Asynchronous Processing</a></li></ul></li><li><a href="#challenges-and-limitations" class="table-of-contents__link toc-highlight">Challenges and Limitations</a><ul><li><a href="#computational-requirements" class="table-of-contents__link toc-highlight">Computational Requirements</a></li><li><a href="#robustness" class="table-of-contents__link toc-highlight">Robustness</a></li><li><a href="#safety-and-reliability" class="table-of-contents__link toc-highlight">Safety and Reliability</a></li></ul></li><li><a href="#applications-in-humanoid-robotics" class="table-of-contents__link toc-highlight">Applications in Humanoid Robotics</a><ul><li><a href="#navigation" class="table-of-contents__link toc-highlight">Navigation</a></li><li><a href="#manipulation" class="table-of-contents__link toc-highlight">Manipulation</a></li><li><a href="#human-robot-interaction" class="table-of-contents__link toc-highlight">Human-Robot Interaction</a></li><li><a href="#monitoring-and-assistance" class="table-of-contents__link toc-highlight">Monitoring and Assistance</a></li></ul></li><li><a href="#emerging-technologies" class="table-of-contents__link toc-highlight">Emerging Technologies</a><ul><li><a href="#neuromorphic-computing" class="table-of-contents__link toc-highlight">Neuromorphic Computing</a></li><li><a href="#event-based-sensors" class="table-of-contents__link toc-highlight">Event-Based Sensors</a></li><li><a href="#foundation-models" class="table-of-contents__link toc-highlight">Foundation Models</a></li></ul></li><li><a href="#integration-with-control-systems" class="table-of-contents__link toc-highlight">Integration with Control Systems</a><ul><li><a href="#perception-action-loops" class="table-of-contents__link toc-highlight">Perception-Action Loops</a></li><li><a href="#attention-mechanisms" class="table-of-contents__link toc-highlight">Attention Mechanisms</a></li></ul></li><li><a href="#performance-metrics" class="table-of-contents__link toc-highlight">Performance Metrics</a><ul><li><a href="#accuracy" class="table-of-contents__link toc-highlight">Accuracy</a></li><li><a href="#latency" class="table-of-contents__link toc-highlight">Latency</a></li><li><a href="#robustness-1" class="table-of-contents__link toc-highlight">Robustness</a></li></ul></li><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Content</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/humanoid-robotics-book/docs/intro">Introduction</a></li><li class="footer__item"><a class="footer__link-item" href="/humanoid-robotics-book/docs/fundamentals/kinematics">Fundamentals</a></li><li class="footer__item"><a class="footer__link-item" href="/humanoid-robotics-book/docs/sensors-actuators/sensors">Sensors &amp; Actuators</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Community</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://stackoverflow.com/questions/tagged/humanoid-robotics" target="_blank" rel="noopener noreferrer" class="footer__link-item">Stack Overflow<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://discordapp.com/invite/humanoid-robotics" target="_blank" rel="noopener noreferrer" class="footer__link-item">Discord<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/SalmanO7/humanoid-robotics-book" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2025 Physical AI & Humanoid Robotics Book. Built with Docusaurus.</div></div></div></footer></div>
+</body>
+</html>
